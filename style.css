@@ -1,0 +1,262 @@
+/* Basic Reset & Font Setup */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #141414; /* Netflix black background */
+    color: #e5e5e5;
+    overflow-x: hidden;
+}
+
+/* Colors and Variables */
+:root {
+    --netflix-red: #E50914;
+    --dark-bg: #141414;
+    --light-text: #e5e5e5;
+}
+
+/* Typography */
+h1, h2, h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 2px;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 4%;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    transition: background-color 0.3s ease;
+    background-color: transparent;
+}
+
+.navbar.scrolled {
+    background-color: #141414;
+}
+
+.logo h1 {
+    color: var(--netflix-red);
+    font-size: 2.5rem;
+    margin: 0;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links a {
+    color: var(--light-text);
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 400;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: #fff;
+    text-shadow: 0 0 5px rgba(255,255,255,0.5);
+}
+
+/* Hero Section */
+.hero {
+    height: 80vh;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=2070&auto=format&fit=crop'); /* Placeholder school/academy image */
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding-left: 4%;
+    position: relative;
+}
+
+.hero-content {
+    max-width: 600px;
+    z-index: 10;
+}
+
+.netflix-style-title {
+    font-size: 5rem;
+    color: #fff;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+    margin-bottom: 10px;
+}
+
+.hero-content .subtitle {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    font-weight: 300;
+    font-family: 'Roboto', sans-serif;
+    color: #fff;
+}
+
+.hero-content .description {
+    font-size: 1.2rem;
+    line-height: 1.5;
+    margin-bottom: 30px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.btn {
+    padding: 10px 25px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+}
+
+.btn-primary {
+    background-color: var(--netflix-red);
+    color: white;
+}
+
+.btn-secondary {
+    background-color: rgba(109, 109, 110, 0.7);
+    color: white;
+}
+
+.hero-fade-bottom {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 150px;
+    background-image: linear-gradient(to bottom, rgba(20,20,20,0), rgba(20,20,20,1));
+}
+
+/* Content Container */
+.content-container {
+    padding: 0 4%;
+    margin-top: -50px;
+    position: relative;
+    z-index: 10;
+}
+
+/* Rows and Cards */
+.row {
+    margin-bottom: 40px;
+}
+
+.row h2 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+.row-posters {
+    display: flex;
+    overflow-y: hidden;
+    overflow-x: scroll;
+    padding: 20px 0;
+    gap: 15px;
+    perspective: 1000px; /* Crucial for 3D effect */
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.row-posters::-webkit-scrollbar {
+    display: none;
+}
+/* Hide scrollbar for IE, Edge and Firefox */
+.row-posters {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
+
+/* 3D Interactive Card Base */
+.card {
+    min-width: 250px;
+    height: 150px;
+    background-color: #222;
+    border-radius: 5px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform 0.1s; /* Quick transition for JS interaction */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    border: 1px solid #333;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+}
+
+/* When not hovered by JS, add a smooth fallback */
+.card:not(:hover) {
+    transition: transform 0.5s ease, box-shadow 0.5s ease !important;
+    transform: perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1) !important;
+}
+
+.card:hover {
+    box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+    z-index: 2;
+}
+
+/* Card Content Layering for 3D pop */
+.card-content {
+    transform: translateZ(40px); /* Pops content out when card tilts */
+    pointer-events: none; /* Let mouse events pass to card */
+}
+
+.card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+    color: #fff;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+}
+
+.card p {
+    font-size: 0.9rem;
+    color: #aaa;
+}
+
+.icon {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+/* Specific Card Styles */
+.feature-card {
+    background: linear-gradient(135deg, #1f1f1f 0%, #2c2c2c 100%);
+    border-top: 2px solid var(--netflix-red);
+}
+
+.contact-card {
+    background: linear-gradient(135deg, #2c2c2c 0%, #1f1f1f 100%);
+    border-bottom: 2px solid var(--netflix-red);
+}
+
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    color: #777;
+    font-size: 0.9rem;
+}
